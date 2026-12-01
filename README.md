@@ -1,32 +1,33 @@
-# Repositori Praktikum Pemrograman Web 2026
+# Praktikum Web - Modul 8
 
-**Informasi Mahasiswa:**
-* **Nama:** [Neng Isan Lopiani]
-* **Nim:** [2406179]
-* **Kelas/Prodi:** Teknik Informatika -ITG
-* **Kode MK: **IFRWP5151
+Proyek Next.js 16 dengan registrasi mahasiswa, login, session cookie, dashboard, dan halaman profil terproteksi.
 
----
+## Persiapan
 
-## Catatan Modul 1
-- Instalasi & Verifikasi Tools (VS Code, Node.js, Laragon, Git).
-- Uji Coba Laragon MySQL berjalan pada Port 3306.
-- Konfigurasi indentitas Git global.
+1. Pastikan Laragon dan MySQL berjalan.
+2. Buat database bernama `db_praktikum_modul8` melalui HeidiSQL.
+3. Salin `.env.example` menjadi `.env`, lalu sesuaikan `DATABASE_URL`.
+4. Buka terminal pada folder proyek dan jalankan:
 
-### Spesifikasi Perangkat,
+```bash
+npm install
+npx prisma db push
+npx prisma generate
+npm run dev
+```
 
-**System Information**
+5. Buka `http://localhost:3000`, buat akun melalui menu Registrasi Akun, lalu login.
+6. Setelah login, buka dashboard dan pilih **Lihat Profil Saya**.
 
-**Current Date/Time:** Wednesday, 30 September 2026, 12:46:04
-**Computer Name:** DESKTOP-BL18SPG
-**Operating System:** Windows 11 Home Single Language 64-bit (10.0, Build 26200)
-**Language:** English (Regional Setting: English)
-**System Manufacturer:** Dell Inc.
-**System Model:** Latitude 3420
-**BIOS:** 1.49.0
-**Processor:** 11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz (4 CPUs), ~2.2GHz
-**Memory:** 4096MB RAM
-**Page file:** 8580MB used, 1281MB available
-**DirectX Version:** DirectX 12
-**Versi Node.js:** v24.21.0
-**Versi Git:** git version 2.56.0.windows.1
+## Fitur yang ditambahkan
+
+- Kolom `nim` bertipe `String?` pada model `User`.
+- Form registrasi menerima NIM secara opsional dan menyimpannya ke MySQL.
+- Session login menyimpan NIM agar dapat ditampilkan di profil.
+- Halaman `/dashboard/profile` membaca data dari cookie `praktikum_session`.
+- `proxy.ts` melindungi seluruh rute `/dashboard`, termasuk `/dashboard/profile`.
+- `.env.example` menyediakan template `DATABASE_URL`, `APP_NAME`, dan `SESSION_SECRET`.
+
+## Catatan
+
+File `.env.example` hanya template. Jangan mengunggah file `.env` yang berisi kredensial asli ke GitHub.
